@@ -6,6 +6,7 @@ import com.rookies4.myspringboot.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -41,9 +42,36 @@ public class UserRestController {
     //id로 조회
     @GetMapping("/{id}")
     public UserEntity getUser(@PathVariable Long id){
+        UserEntity existUser = getExistUser(id);
+        return existUser;
+
+    }
+
+    //Email로 조회하고 수정
+    @PatchMapping("/{email}/")
+    public UserEntity undateuser(@PathVariable String email,@RequestBody UserEntity userDetail) {
+        UserEntity existUser = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        //이름 변경
+        existUser.setName(userDetail.getName());
+        //db에 저장
+        UserEntity updateduUser = userRepository.save(existUser);
+        return updateduUser;
+    }
+
+    //삭제
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUers(@PathVariable Long id){
+        UserEntity existUser = getExistUser(id);
+
+        userRepository.delete(existUser);
+
+        return ResponseEntity.ok("User가 삭제 되었습니다.");//build를 붙이면 응답 코드만 나감
+    }
+
+    private UserEntity getExistUser(Long id) {
         Optional<UserEntity> optionalUser = userRepository.findById(id);//Null일 수도 있으니 optional
         UserEntity existUser = optionalUser.orElseThrow(()->new BusinessException("User Not Found", HttpStatus.NOT_FOUND)); //null이면 BusinessException throw
         return existUser;
-
     }
 }

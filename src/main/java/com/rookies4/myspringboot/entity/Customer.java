@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 @Getter @Setter
 @DynamicUpdate
 public class Customer {
+
     //Primary Key, Pk값을 Persistance Provider가 결절해라
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
