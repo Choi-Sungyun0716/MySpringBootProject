@@ -18,6 +18,7 @@ public class MySpringBoot3ProjectApplication {
         //Application 타입을 변경하기
         application.setWebApplicationType(WebApplicationType.SERVLET);
         application.run(args);
+        //test push
     }
 
     @Bean
