@@ -14,7 +14,7 @@ import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor//final이 붙은 변수들의 생성자 자동 생성
-@RequestMapping("/api/users")
+@RequestMapping("/api/users1")
 public class UserRestController {
 
     //Setter injection(@Autowired)
