@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,12 +35,14 @@ public class UserRestController {
 
     //전체목록
     @GetMapping
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public List<UserEntity> getUsers(){
         return userRepository.findAll();
 
     }
 
     //id로 조회
+    @PreAuthorize("hasAuthority('ROLE_USER')")
     @GetMapping("/{id}")
     public UserEntity getUser(@PathVariable Long id){
         UserEntity existUser = getExistUser(id);
@@ -73,5 +76,10 @@ public class UserRestController {
         Optional<UserEntity> optionalUser = userRepository.findById(id);//Null일 수도 있으니 optional
         UserEntity existUser = optionalUser.orElseThrow(()->new BusinessException("User Not Found", HttpStatus.NOT_FOUND)); //null이면 BusinessException throw
         return existUser;
+    }
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "Welcome this endpoint is not secure";
     }
 }

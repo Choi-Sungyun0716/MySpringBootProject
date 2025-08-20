@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
-
+//페이지 변경
 @Controller
 @RequiredArgsConstructor
 public class UserController {
