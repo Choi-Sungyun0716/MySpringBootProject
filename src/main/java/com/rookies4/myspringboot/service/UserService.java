@@ -26,6 +26,7 @@ public class UserService {
                 .ifPresent(enitity ->{
                     throw new BusinessException("User with this Email already exist", HttpStatus.CONFLICT);
                 });
+
         //DTO를 entitiy로 변환
         UserEntity entity = request.toEntity();
         UserEntity savedEntity = userRepository.save(entity);
