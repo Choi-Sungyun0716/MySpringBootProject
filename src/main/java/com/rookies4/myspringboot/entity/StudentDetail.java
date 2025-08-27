@@ -39,6 +39,7 @@ public class StudentDetail {
     //1:1관계 지연 로딩
 
     @OneToOne(fetch = FetchType.LAZY)
+
     @JoinColumn(name = "student_id", unique = true)
     private Student student;
 
