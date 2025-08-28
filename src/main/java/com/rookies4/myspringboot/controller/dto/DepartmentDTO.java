@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.rookies4.myspringboot.controller.dto.StudentDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
