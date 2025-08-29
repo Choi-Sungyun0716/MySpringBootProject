@@ -1,3 +1,5 @@
+package com.rookies4.myspringboot.controller.dto;
+
 import com.rookies4.myspringboot.controller.dto.DepartmentDTO;
 import com.rookies4.myspringboot.entity.Student;
 import jakarta.validation.Valid;

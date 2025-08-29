@@ -1,5 +1,6 @@
 package com.rookies4.myspringboot.controller.dto;
 
+
 import com.rookies4.myspringboot.entity.Department;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -7,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import com.rookies4.myspringboot.controller.dto.StudentDTO;
+
 
 import java.util.List;
 import java.util.stream.Collectors;
